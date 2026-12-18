@@ -1,53 +1,48 @@
-# Interactive Quiz Application
+# QuizVerse – Interactive Quiz Application
 
-An interactive and responsive quiz application built using HTML, CSS, JavaScript, and Bootstrap.
+QuizVerse is a responsive, interactive quiz application built using HTML, CSS, and JavaScript. It allows users to explore multiple domains, select topics, attempt quizzes, and track their performance.
 
 ## Features
 
-- Four quiz categories: JavaScript, Python, HTML, and Java.
-- Multiple question-count options: 1, 2, 3, 4, 5, 10, and 15.
-- Random question selection.
+- Interactive dashboard with quiz statistics.
+- Four learning domains.
+- 14 topics with 70 questions.
 - 15-second timer for each question.
-- Automatic navigation to the next question when the timer expires.
-- Participant name validation.
-- Interactive answer selection with correct and incorrect answer highlighting.
-- Progress bar to track quiz completion.
-- Final score, percentage, and performance feedback.
-- Restart quiz functionality.
-- Client-side routing using URL hash navigation.
-- Responsive layout for different screen sizes.
-- CSS animations and transitions.
+- Correct and incorrect answer feedback.
+- Quiz results with scores and accuracy.
+- Answer review after completing a quiz.
+- Quiz history with search functionality.
+- Topic search and domain filters.
+- Difficulty filters: Easy, Medium, and Hard.
+- Learner name entry and session management.
+- Responsive design for desktop and mobile devices.
 
 ## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
-- Bootstrap 5
-
-## How to Run
-
-1. Download or clone this repository.
-2. Open the project folder.
-3. Open `index.html` in your browser.
-4. Enter your name.
-5. Select a quiz category and number of questions.
-6. Click **Start Quiz** to begin.
+- Bootstrap Icons
+- Local Storage
+- Session Storage
 
 ## Project Structure
 
-```text
-Interactive-Quiz-Application/
-│
-├── index.html
-├── style.css
-├── quiz-over2.png
-├── README.md
-│
-└── javascript/
-    ├── questions.js
-    └── script.js
-```
+QuizVerse/
+- index.html
+- style.css
+- README.md
+- javascript/
+  - questions.js
+  - script.js
+
+## How to Run
+
+1. Clone or download this repository.
+2. Open the QuizVerse folder in VS Code.
+3. Open `index.html` using Live Server.
+4. Enter your name.
+5. Explore topics and start attempting quizzes.
 
 ## Author
 
