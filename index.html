@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizVerse | Learning Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="#dashboard">
+            <span class="brand-mark">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </span>
+            Quiz<span class="brand-accent">Verse</span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+
+            <a href="#explore" class="nav-link" data-page="explore">
+                <i class="bi bi-compass"></i> Explore Topics
+            </a>
+
+            <a href="#history" class="nav-link" data-page="history">
+                <i class="bi bi-clock-history"></i> Quiz History
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="side-label">YOUR SPACE</div>
+
+            <div class="profile-card">
+                <div class="avatar" id="profileAvatar">H</div>
+                <div>
+                    <strong id="profileName">Learner</strong>
+                    <span>Quiz explorer</span>
+                </div>
+            </div>
+
+            <div class="sidebar-note">
+                <i class="bi bi-stars"></i>
+                <p>Small steps every day lead to big progress.</p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <button class="icon-btn menu-toggle" id="menuToggle">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i class="bi bi-chevron-right"></i>
+                <strong id="breadcrumbCurrent">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="date-label" id="todayLabel"></span>
+                <div class="top-avatar" id="topAvatar">H</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboardPage">
+
+            <div class="welcome-row">
+
+                <div>
+                    <div class="eyebrow">YOUR LEARNING SPACE</div>
+
+                    <h1>
+                        Keep your curiosity
+                        <br>
+                        <span>in motion.</span>
+                    </h1>
+
+                    <p class="muted">
+                        Choose a topic, challenge yourself,
+                        and watch your progress grow.
+                    </p>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="art-core">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+
+                    <span class="float-tag tag-one">
+                        <i class="bi bi-code-slash"></i> Learn
+                    </span>
+
+                    <span class="float-tag tag-two">
+                        <i class="bi bi-trophy-fill"></i> Achieve
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-journal-code"></i>
+                    </div>
+
+                    <div>
+                        <span class="stat-label">Available Topics</span>
+                        <strong id="statTopics">12</strong>
+                        <small>Across 4 domains</small>
+                    </div>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-patch-check"></i>
+                    </div>
+
+                    <div>
+                        <span class="stat-label">Quizzes Completed</span>
+                        <strong id="statQuizzes">0</strong>
+                        <small>Keep building your streak</small>
+                    </div>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+
+                    <div>
+                        <span class="stat-label">Average Accuracy</span>
+                        <strong id="statAccuracy">—</strong>
+                        <small>Based on completed quizzes</small>
+                    </div>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-award"></i>
+                    </div>
+
+                    <div>
+                        <span class="stat-label">Best Score</span>
+                        <strong id="statBest">—</strong>
+                        <small>Your personal best</small>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <!-- DOMAINS -->
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">PICK YOUR PATH</div>
+                    <h2>Explore Domains</h2>
+                </div>
+
+                <a class="text-link" href="#explore">
+                    View all topics
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            <div class="domain-grid" id="domainGrid"></div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="bottom-grid">
+
+                <section class="panel recent-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Activity</h3>
+                            <p>Your latest quiz attempts</p>
+                        </div>
+
+                        <a href="#history" class="text-link">
+                            View history
+                        </a>
+                    </div>
+
+                    <div id="recentActivity" class="activity-list">
+
+                        <div class="empty-state">
+                            <i class="bi bi-clipboard2-check"></i>
+                            <strong>No quizzes yet</strong>
+                            <span>Your completed quizzes will appear here.</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="panel quick-panel">
+
+                    <div class="quick-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <div class="eyebrow">A LITTLE MOTIVATION</div>
+
+                    <h3>Progress over perfection.</h3>
+
+                    <p>
+                        Every question is a chance to learn
+                        something new. Take your next step today.
+                    </p>
+
+                    <button class="primary-btn" id="quickStartBtn">
+                        Start Learning
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        
+<!-- EXPLORE PAGE -->
+<section class="page" id="explorePage">
+
+    <div class="page-heading">
+        <div class="eyebrow">BROWSE LIBRARY</div>
+        <h1>Explore Topics</h1>
+        <p class="muted">
+            Pick a domain and find a topic you want to master.
+        </p>
+    </div>
+
+    <!-- TOPIC SEARCH -->
+    <div class="explore-search">
+        <i class="bi bi-search"></i>
+        <input
+            type="text"
+            id="topicSearch"
+            placeholder="Search Java, Python, HTML, SQL..."
+            autocomplete="off"
+        >
+        <button type="button" id="clearSearchBtn" title="Clear search">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <!-- DOMAIN FILTER BUTTONS -->
+    
+<div class="domain-filter-section">
+    <h3>Browse by Domain</h3>
+    <div id="domainFilters" class="domain-filters">
+    </div>
+</div>
+
+<!-- DIFFICULTY FILTER -->
+<div class="difficulty-filter-section">
+    <label for="difficultyFilter">Difficulty Level</label>
+
+    <select id="difficultyFilter">
+        <option value="All">All Levels</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
+
+    <button type="button" id="resetFiltersBtn">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Reset Filters
+    </button>
+</div>
+
+    <!-- TOPIC CARDS -->
+    <div class="topic-section">
+        <div class="topic-section-heading">
+            <h3>Available Topics</h3>
+            <span id="topicCount"></span>
+        </div>
+
+        <div id="topicGrid" class="topic-grid">
+        </div>
+    </div>
+
+</section>
+
+
+
+        <!-- HISTORY PAGE -->
+        <section class="page" id="historyPage">
+
+            <div class="page-heading">
+                <div class="eyebrow">YOUR JOURNEY</div>
+                <h1>Quiz History</h1>
+                <p class="muted">
+                    Look back at your attempts and celebrate your progress.
+                </p>
+            </div>
+            <!-- HISTORY STATISTICS -->
+<div class="stats-grid history-stats">
+
+    <article class="stat-card">
+        <div class="stat-icon purple">
+            <i class="bi bi-journal-check"></i>
+        </div>
+        <div>
+            <span class="stat-label">Total Attempts</span>
+            <strong id="historyTotal">0</strong>
+            <small>Quizzes completed</small>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon green">
+            <i class="bi bi-bullseye"></i>
+        </div>
+        <div>
+            <span class="stat-label">Average Accuracy</span>
+            <strong id="historyAverage">—</strong>
+            <small>Your overall performance</small>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon orange">
+            <i class="bi bi-trophy"></i>
+        </div>
+        <div>
+            <span class="stat-label">Highest Score</span>
+            <strong id="historyBest">—</strong>
+            <small>Your best achievement</small>
+        </div>
+    </article>
+
+</div>
+            <section class="panel history-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>All Attempts</h3>
+                        <p id="historySubheading">
+                            Your completed quizzes will be listed here.
+                        </p>
+                    </div>
+
+                    <button class="outline-btn" id="clearHistoryBtn">
+                        <i class="bi bi-trash3"></i>
+                        Clear History
+                    </button>
+                </div>
+
+                <div class="history-search">
+    <i class="bi bi-search"></i>
+    <input
+        type="text"
+        id="historySearch"
+        placeholder="Search by topic or domain..."
+        autocomplete="off"
+    >
+</div>
+
+<div id="historyList"></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- QUIZ PAGE -->
+        <section class="page quiz-page" id="quizPage">
+
+            <div class="quiz-topline">
+
+                <button class="back-link" id="quitQuizBtn">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Dashboard
+                </button>
+
+                <span class="quiz-topic-pill" id="quizTopicPill">
+                    Topic
+                </span>
+
+            </div>
+
+
+            <div class="quiz-card">
+
+                <div class="quiz-card-head">
+
+                    <div>
+                        <div class="eyebrow">FOCUS MODE</div>
+
+                        <h2 id="quizTopicTitle">JavaScript</h2>
+
+                        <p id="quizQuestionCount">
+                            Question 1 of 5
+                        </p>
+                    </div>
+
+                    <div class="timer-ring" id="timerRing">
+                        <i class="bi bi-stopwatch"></i>
+                        <strong id="timerText">15</strong>
+                        <small>SEC</small>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="quizProgress"></div>
+                </div>
+
+
+                <div class="question-area">
+
+                    <span class="question-number" id="questionNumber">
+                        QUESTION 01
+                    </span>
+
+                    <h2 id="questionText">
+                        Question goes here
+                    </h2>
+
+                    <div class="answer-grid" id="answerOptions"></div>
+
+                    <p class="answer-feedback" id="answerFeedback"></p>
+
+                </div>
+
+
+                <div class="quiz-card-foot">
+
+                    <span id="answeredCount">0 answered</span>
+
+                    <button class="primary-btn" id="nextQuestionBtn" disabled>
+                        Next Question
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT PAGE -->
+        <section class="page result-page" id="resultPage">
+
+            <div class="result-card">
+
+                <div class="result-symbol">
+                    <i class="bi bi-trophy-fill"></i>
+                </div>
+
+                <div class="eyebrow">QUIZ COMPLETE</div>
+
+                <h1 id="resultHeading">Nicely done!</h1>
+
+                <p class="muted" id="resultGreeting">
+                    You finished your quiz.
+                </p>
+
+
+                <div class="score-circle" id="scoreCircle">
+                    <div>
+                        <strong id="resultPercentage">0%</strong>
+                        <span>ACCURACY</span>
+                    </div>
+                </div>
+
+
+                <div class="result-metrics">
+
+                    <div>
+                        <strong id="resultCorrect">0</strong>
+                        <span>Correct</span>
+                    </div>
+
+                    <div>
+                        <strong id="resultIncorrect">0</strong>
+                        <span>Incorrect</span>
+                    </div>
+
+                    <div>
+                        <strong id="resultTotal">0</strong>
+                        <span>Total</span>
+                    </div>
+
+                </div>
+
+
+                <p class="result-feedback" id="resultFeedback"></p>
+
+
+                <div class="result-actions">
+
+                    <button class="primary-btn" id="retryBtn">
+                        Try Again
+                        <i class="bi bi-arrow-repeat"></i>
+                    </button>
+
+                    <button class="outline-btn" id="resultHomeBtn">
+                        Dashboard
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="app-footer">
+            <span>© 2026 QuizVerse</span>
+            <span>
+                Learn something new, every day
+                <i class="bi bi-heart-fill"></i>
+            </span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+<!-- FIRST VISIT NAME MODAL -->
+
+<div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-modal">
+        <div class="brand-icon" style="margin: auto;">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <h2>Welcome to QuizVerse</h2>
+        <p>What should we call you?</p>
+
+        <input
+            type="text"
+            id="learnerNameInput"
+            placeholder="Enter your name"
+            maxlength="30"
+        >
+
+        <div class="validation-message" id="nameError"></div>
+
+        <button class="primary-btn" id="saveNameBtn">
+            Let's Get Started
+        </button>
+    </div>
+</div>
+
+
+<script src="javascript/questions.js"></script>
+<script src="javascript/script.js"></script>
+
+</body>
+</html>
